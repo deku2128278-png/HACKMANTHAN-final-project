@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CampusGPT - Your Intelligent Campus Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee; --primary-dark: #3a0ca3; --secondary: #4cc9f0;
+            --success: #4bb543; --light: #f8f9fa; --dark: #212529; --gray: #6c757d;
+            --border-radius: 12px; --shadow: 0 4px 12px rgba(0,0,0,.1);
+        }
+        body { margin:0; font-family:'Inter',sans-serif; background:linear-gradient(135deg,#f5f7fa,#c3cfe2); color:var(--dark);}
+        header { background:linear-gradient(to right,var(--primary),var(--primary-dark)); color:#fff; padding:1rem 0; box-shadow:var(--shadow);}
+        .header-content { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; padding:0 2rem;}
+        .logo { display:flex; align-items:center; gap:.75rem; font-size:1.5rem; font-weight:700;}
+        nav ul { display:flex; gap:2rem; list-style:none; align-items:center;}
+        nav a { color:#fff; text-decoration:none; font-weight:500; padding:.5rem 1rem; border-radius:6px;}
+        nav a:hover { background:rgba(255,255,255,0.1);}
+        .cta-button { padding:1rem 2rem; border:none; border-radius:var(--border-radius); font-weight:600; cursor:pointer;}
+        .cta-button.primary { background:var(--secondary); color:var(--dark);}
+        .cta-button.secondary { background:rgba(255,255,255,0.1); color:#fff;}
+        .hero { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; padding:5rem 0; text-align:center;}
+        .features,.demo-section,.navigation-section,.events-section { padding:4rem 0;}
+        .features-grid,.events-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:2rem;}
+        .feature-card,.event-card { background:#fff; border-radius:var(--border-radius); box-shadow:var(--shadow); padding:2rem;}
+        .feature-icon { width:60px; height:60px; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:1rem;}
+        .chat-container { max-width:800px; margin:0 auto; border-radius:var(--border-radius); overflow:hidden; box-shadow:var(--shadow);}
+        .chat-header { background:linear-gradient(to right,var(--primary),var(--primary-dark)); color:#fff; padding:1rem 2rem; display:flex; align-items:center; gap:1rem;}
+        .chat-messages { height:300px; overflow-y:auto; padding:1rem; background:var(--light);}
+        .chat-input { display:flex; gap:1rem; padding:1rem;}
+        .chat-input input { flex:1; padding:.75rem 1rem; border:1px solid #e9ecef; border-radius:50px; font-size:1rem;}
+        .chat-input button { background:var(--primary); color:#fff; border:none; width:45px; height:45px; border-radius:50%; cursor:pointer;}
+        .quick-actions { display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; padding:1rem;}
+        .quick-action { background:var(--light); border:1px solid #e9ecef; border-radius:8px; padding:.75rem; cursor:pointer; text-align:center;}
+        .navigation-content { display:grid; grid-template-columns:1fr 1fr; gap:2rem;}
+        .directions-panel,.campus-map { background:#fff; padding:2rem; border-radius:var(--border-radius); box-shadow:var(--shadow);}
+        .footer-content { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2rem;}
+        footer { background:var(--dark); color:#fff; padding:2rem 0;}
+        .footer-bottom { border-top:1px solid rgba(255,255,255,0.1); padding-top:1rem; text-align:center;}
+        @media(max-width:900px){.features-grid,.events-grid,.navigation-content{grid-template-columns:1fr;}}
+    </style>
+</head>
+<body>
+<header>
+    <div class="header-content">
+        <div class="logo"><i class="fas fa-robot"></i><h1>Campus<span>GPT</span></h1></div>
+        <nav>
+            <ul>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#demo">Chat</a></li>
+                <li><a href="#navigation">Campus Map</a></li>
+                <li><a href="#events">Events</a></li>
+                <button id="login-btn" class="cta-button">Login</button>
+                <button id="logout-btn" class="cta-button" style="display:none">Logout</button>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div>
+        <h2>Your Intelligent Campus Companion</h2>
+        <p>AI-powered assistant that simplifies academic life, provides instant answers, and helps you navigate campus effortlessly.</p>
+        <div>
+            <a href="#demo" class="cta-button primary">Try CampusGPT Now</a>
+            <a href="#features" class="cta-button secondary">Learn More</a>
+        </div>
+    </div>
+</section>
+
+
+<section class="features" id="features">
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-calendar-alt"></i></div>
+            <h3>Academic Schedule</h3>
+            <ul><li>Personalized schedule</li><li>Exam reminders</li></ul>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+            <h3>24/7 Academic Support</h3>
+            <ul><li>PDF analysis</li><li>Source-cited answers</li></ul>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+            <h3>Campus Navigation</h3>
+            <ul><li>Interactive map</li><li>Step-by-step directions</li></ul>
+        </div>
+    </div>
+</section>
+
+
+<section class="demo-section" id="demo">
+    <div class="chat-container">
+        <div class="chat-header"><i class="fas fa-robot"></i><h3>CampusGPT Assistant</h3></div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="quick-actions">
+            <button class="quick-action"><i class="fas fa-calendar-day"></i>Schedule</button>
+            <button class="quick-action"><i class="fas fa-map"></i>Map</button>
+            <button class="quick-action"><i class="fas fa-book"></i>Help</button>
+            <button class="quick-action"><i class="fas fa-bell"></i>Events</button>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chat-input" placeholder="Ask me anything about campus life...">
+            <button id="send-button"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</section>
+
+
+<section class="navigation-section" id="navigation">
+    <h2>Campus Navigation</h2>
+    <div class="navigation-content">
+        <div class="directions-panel"><h3>Get Directions</h3></div>
+        <div class="campus-map"><h3>Campus Overview</h3></div>
+    </div>
+</section>
+<section class="events-section" id="events">
+    <h2>Upcoming Campus Events</h2>
+    <div class="events-grid" id="events-grid"></div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="logo"><i class="fas fa-robot"></i><h2>Campus<span>GPT</span></h2></div>
+        <div><h3>Quick Links</h3></div>
+        <div><h3>Support</h3></div>
+    </div>
+    <div class="footer-bottom">&copy; 2024 CampusGPT. All rights reserved.</div>
+</footer>
+</body>
+</html>
